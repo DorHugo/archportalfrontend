@@ -1,11 +1,6 @@
-import { Button } from "@heroui/button";
-import { Play } from "lucide-react";
-
 interface GameInfoSectionProps {
     title: string;
     description: string;
-    isPending: boolean;
-    onStart: () => void;
 }
 
 export function GameInfoSection({title, description, isPending, onStart}: GameInfoSectionProps) {
@@ -17,17 +12,6 @@ export function GameInfoSection({title, description, isPending, onStart}: GameIn
                 </h1>
                 <p className="text-white/70 text-lg leading-relaxed">{description}</p>
             </div>
-
-            <Button
-                color="primary"
-                size="lg"
-                startContent={<Play size={20} />}
-                className="font-semibold"
-                isLoading={isPending}
-                onPress={onStart}
-            >
-                Play Now
-            </Button>
         </div>
     );
 }
